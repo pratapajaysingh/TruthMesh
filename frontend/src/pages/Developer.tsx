@@ -1,0 +1,4 @@
+import {useState} from 'react'
+import {useQuery} from '@tanstack/react-query'
+import {api} from '@/lib'
+export function DeveloperPage(){const [key,setKey]=useState('');const [error,setError]=useState('');const {data,refetch}=useQuery({queryKey:['keys'],queryFn:()=>api.listApiKeys()});return <div className="space-y-4"><h1 className="text-2xl font-bold">Developer API</h1><button className="btn" onClick={async()=>{try{const r=await api.createApiKey({name:'Verification client',scopes:['verify:write','verify:read']});setKey(r.plain_key);refetch()}catch(e){setError(String(e))}}}>Create API key</button>{key&&<p>Copy now: <code>{key}</code></p>}{error&&<p>{error}</p>}{data?.keys?.map((k:any)=><div key={k.key_id}>{k.name} {k.prefix} <button onClick={async()=>{try{await api.revokeApiKey(k.key_id);refetch()}catch(e){setError(String(e))}}}>Revoke</button></div>)}</div>}

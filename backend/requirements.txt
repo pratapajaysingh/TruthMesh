@@ -1,0 +1,42 @@
+# Core Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+
+# Validation & Settings
+pydantic==2.6.0
+pydantic-settings==2.2.0
+pydantic-extra-types==2.5.0
+
+# Database
+sqlalchemy==2.0.25
+alembic==1.13.1
+psycopg[binary]==3.1.18
+psycopg-pool==3.1.2
+
+# HTTP & External APIs
+httpx==0.26.0
+
+
+# Document Processing
+pymupdf==1.23.26
+
+# Agent Orchestration
+
+
+
+# Graph Algorithms
+networkx==3.2.1
+
+# Auth & Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+python-multipart==0.0.9
+
+# Utilities
+python-dotenv==1.0.0
+
+# Testing & Quality
+pytest==8.0.0
+pytest-asyncio==0.23.0
+pytest-cov==4.1.0
+ruff==0.3.0
